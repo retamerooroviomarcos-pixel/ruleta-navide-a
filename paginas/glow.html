@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ruleta GLOW | Ruleta Navidad</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="../css/glow.css">
+</head>
+<body>
+  <main class="page glow">
+    <header class="page-header">
+      <p class="step">Ruleta 2 de 4</p>
+      <h1>Ruleta GLOW ✨</h1>
+      <p class="subtitle">Modo neón ON. Números de 1 a 50.</p>
+    </header>
+
+    <section class="roulette-area">
+      <div class="wheel-wrapper">
+        <div class="pointer"></div>
+
+        <div class="wheel">
+          <div class="number-ring"></div>
+          <div class="wheel-inner">
+            <span>GLOW</span>
+          </div>
+        </div>
+
+        <button id="spinBtn" class="btn-primary">GIRAR</button>
+        <p class="helper-text">La flecha se detendrá en tu número brillante.</p>
+
+        <button id="nextBtn" class="btn-secondary btn-next" disabled>
+          Ir a la ruleta LOVE ❤️
+        </button>
+        <p class="next-hint">Primero tienes que girar.</p>
+      </div>
+    </section>
+
+    <div id="resultOverlay" class="result-overlay">
+      <div class="result-box">
+        <p id="resultNumber" class="result-number"></p>
+      </div>
+    </div>
+  </main>
+
+  <script src="../js/glow.js" defer></script>
+</body>
+</html>

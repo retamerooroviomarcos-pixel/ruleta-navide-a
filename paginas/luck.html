@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ruleta LUCK | Ruleta Navidad</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="../css/luck.css">
+</head>
+<body>
+  <main class="page luck">
+    <header class="page-header">
+      <p class="step">Ruleta 4 de 4</p>
+      <h1>Ruleta LUCK 🍀</h1>
+      <p class="subtitle">La suerte final se decide aquí. Números de 1 a 50.</p>
+    </header>
+
+    <section class="roulette-area">
+      <div class="wheel-wrapper">
+        <div class="pointer"></div>
+
+        <div class="wheel">
+          <div class="number-ring"></div>
+          <div class="wheel-inner">
+            <span>LUCK</span>
+          </div>
+        </div>
+
+        <button id="spinBtn" class="btn-primary">GIRAR</button>
+        <p class="helper-text">Última tirada. Confía en tu buena suerte.</p>
+
+        <button id="nextBtn" class="btn-secondary btn-next" disabled>
+          Volver a la ruleta MONEY 💸
+        </button>
+        <p class="next-hint">Se activará cuando salga tu número.</p>
+      </div>
+    </section>
+
+    <div id="resultOverlay" class="result-overlay">
+      <div class="result-box">
+        <p id="resultNumber" class="result-number"></p>
+      </div>
+    </div>
+  </main>
+
+  <script src="../js/luck.js" defer></script>
+</body>
+</html>

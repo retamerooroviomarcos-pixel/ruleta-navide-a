@@ -1,0 +1,291 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: radial-gradient(circle at top, #ff80ab 0, #ad1457 45%, #4a0030 100%);
+  color: #fff0f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.page {
+  width: 100%;
+  max-width: 1000px;
+  padding: 2rem 1.5rem 3rem;
+  text-align: center;
+  position: relative;
+}
+
+/* Corazones flotantes decorativos */
+.page::before,
+.page::after {
+  content: "❤";
+  position: fixed;
+  font-size: 3.6rem;
+  opacity: 0.23;
+  animation: floatHearts 10s ease-in-out infinite alternate;
+  pointer-events: none;
+  z-index: -1;
+}
+.page::before { left: 5%; top: 12%; }
+.page::after  { right: 10%; bottom: 8%; animation-duration: 13s; }
+
+@keyframes floatHearts {
+  0%   { transform: translateY(0) scale(1); }
+  50%  { transform: translateY(-30px) scale(1.1); }
+  100% { transform: translateY(0) scale(0.9); }
+}
+
+.page-header .step {
+  font-size: 0.9rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  opacity: 0.9;
+}
+
+.page-header h1 {
+  font-size: clamp(2.2rem, 4vw, 3.1rem);
+  margin-top: 0.4rem;
+  text-shadow:
+    0 0 18px rgba(255, 64, 129, 0.9),
+    0 0 26px rgba(255, 255, 255, 0.9);
+}
+
+.page-header .subtitle {
+  margin-top: 0.4rem;
+  font-size: 1rem;
+  opacity: 0.9;
+}
+
+/* --- Zona ruleta --- */
+
+.roulette-area {
+  margin-top: 2.4rem;
+  display: flex;
+  justify-content: center;
+}
+
+.wheel-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+/* Flecha fija arriba */
+.pointer {
+  width: 0;
+  height: 0;
+  border-left: 18px solid transparent;
+  border-right: 18px solid transparent;
+  border-top: 30px solid #fff3f5;
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.9));
+  margin-bottom: 0.6rem;
+}
+
+/* Ruleta */
+.wheel {
+  width: min(90vw, 460px);
+  height: min(90vw, 460px);
+  border-radius: 50%;
+  border: 10px solid #ffe4ec;
+  box-shadow:
+    0 0 24px rgba(255, 128, 171, 0.9),
+    0 0 40px rgba(194, 24, 91, 0.8);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-image:
+    radial-gradient(circle at 20% -10%, #ffffff 0, #ffe4ec 20%, transparent 55%),
+    conic-gradient(#ff80ab, #ff4081, #f50057, #ff80ab);
+  transition: transform 3.6s cubic-bezier(0.23, 0.63, 0.25, 1);
+  overflow: hidden;
+}
+
+/* Disco interior */
+.wheel-inner {
+  width: 58%;
+  height: 58%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 20% 0, #fff, #ffe4ec 25%, #880e4f 70%, #4a0030 100%);
+  border: 3px solid rgba(255, 234, 239, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffebf0;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-weight: 800;
+  text-shadow:
+    0 0 14px rgba(255, 64, 129, 0.9),
+    0 0 24px rgba(255, 255, 255, 1);
+}
+
+/* --- Números en círculo --- */
+
+.number-ring {
+  position: absolute;
+  inset: 0;          /* mismo tamaño que la ruleta */
+  border-radius: 50%;
+}
+
+.number {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-size: clamp(0.7rem, 1vw, 0.95rem);
+  font-weight: 700;
+  color: #fff0f6;
+  text-shadow:
+    0 0 6px rgba(0, 0, 0, 0.9),
+    0 0 10px rgba(255, 64, 129, 1);
+  pointer-events: none;
+}
+
+/* --- Botones --- */
+
+button {
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+}
+
+.btn-primary {
+  padding: 0.9rem 3.2rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ff4081, #ff80ab);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.95rem;
+  color: #fff0f5;
+  box-shadow:
+    0 0 20px rgba(255, 64, 129, 0.9),
+    0 0 30px rgba(255, 128, 171, 0.9);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow:
+    0 0 26px rgba(255, 64, 129, 1),
+    0 0 34px rgba(255, 128, 171, 1);
+  filter: brightness(1.07);
+}
+
+.btn-primary:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.btn-primary.disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.helper-text {
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+/* Botón siguiente */
+.btn-secondary {
+  padding: 0.7rem 2.4rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ff80ab, #ff4081);
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: #fff0f5;
+  box-shadow:
+    0 0 20px rgba(255, 64, 129, 0.9),
+    0 0 30px rgba(255, 128, 171, 0.95);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  margin-top: 0.4rem;
+}
+
+.btn-secondary:hover:not(.disabled):not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow:
+    0 0 26px rgba(255, 64, 129, 1),
+    0 0 34px rgba(255, 128, 171, 1);
+}
+
+.btn-secondary.disabled,
+.btn-secondary:disabled {
+  opacity: 0.4;
+  cursor: default;
+  box-shadow: none;
+  filter: grayscale(0.3);
+}
+
+.next-hint {
+  font-size: 0.8rem;
+  opacity: 0.75;
+}
+
+/* --- Pop-up con número gigante --- */
+
+.result-overlay {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at top, rgba(74, 0, 48, 0.4), rgba(0, 0, 0, 0.95));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+  z-index: 20;
+}
+
+.result-overlay.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.result-box {
+  background: radial-gradient(circle at top, #ad1457, #4a0030);
+  border-radius: 28px;
+  padding: 2rem 2.4rem;
+  max-width: 460px;
+  width: 88%;
+  text-align: center;
+  box-shadow:
+    0 0 36px rgba(255, 64, 129, 0.9),
+    0 0 48px rgba(255, 128, 171, 0.95);
+  position: relative;
+  overflow: hidden;
+}
+
+.result-box::before {
+  content: "💞";
+  position: absolute;
+  font-size: 5.5rem;
+  opacity: 0.18;
+  top: -0.4rem;
+  right: 0.4rem;
+}
+
+.result-number {
+  font-size: clamp(6rem, 18vw, 10rem);
+  font-weight: 900;
+  line-height: 1;
+  text-shadow:
+    0 0 25px rgba(255, 255, 255, 0.95),
+    0 0 45px rgba(255, 64, 129, 1);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .page { padding-inline: 1rem; }
+}

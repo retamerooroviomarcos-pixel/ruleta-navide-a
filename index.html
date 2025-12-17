@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ruleta MONEY | Ruleta Navidad</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="css/money.css">
+</head>
+<body>
+  <main class="page money">
+    <header class="page-header">
+      <p class="step">Ruleta 1 de 4</p>
+      <h1>Ruleta MONEY 💸</h1>
+      <p class="subtitle">Gira y descubre tu número millonario (1–50).</p>
+    </header>
+
+    <section class="roulette-area">
+      <div class="wheel-wrapper">
+        <div class="pointer"></div>
+
+        <div class="wheel">
+          <div class="number-ring"></div>
+          <div class="wheel-inner">
+            <span>MONEY</span>
+          </div>
+        </div>
+
+        <button id="spinBtn" class="btn-primary">GIRAR</button>
+        <p class="helper-text">La flecha marcará tu número ganador.</p>
+
+        <button id="nextBtn" class="btn-secondary btn-next" disabled>
+          Ir a la ruleta GLOW ✨
+        </button>
+        <p class="next-hint">Se activará después de girar.</p>
+      </div>
+    </section>
+
+    <!-- Pop-up resultado: solo número grande -->
+    <div id="resultOverlay" class="result-overlay">
+      <div class="result-box">
+        <p id="resultNumber" class="result-number"></p>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/money.js" defer></script>
+</body>
+</html>

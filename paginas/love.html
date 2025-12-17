@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ruleta LOVE | Ruleta Navidad</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="../css/love.css">
+</head>
+<body>
+  <main class="page love">
+    <header class="page-header">
+      <p class="step">Ruleta 3 de 4</p>
+      <h1>Ruleta LOVE ❤️</h1>
+      <p class="subtitle">Que el destino del amor elija tu número (1–50).</p>
+    </header>
+
+    <section class="roulette-area">
+      <div class="wheel-wrapper">
+        <!-- Flecha fija arriba -->
+        <div class="pointer"></div>
+
+        <!-- Ruleta -->
+        <div class="wheel">
+          <div class="number-ring"></div> <!-- aquí pintamos los números con JS -->
+          <div class="wheel-inner">
+            <span>LOVE</span>
+          </div>
+        </div>
+
+        <button id="spinBtn" class="btn-primary">GIRAR</button>
+        <p class="helper-text">La flecha marcará tu número del amor.</p>
+
+        <button id="nextBtn" class="btn-secondary btn-next" disabled>
+          Ir a la ruleta LUCK 🍀
+        </button>
+        <p class="next-hint">Se activará después de girar.</p>
+      </div>
+    </section>
+
+    <!-- Pop-up: solo número gigante -->
+    <div id="resultOverlay" class="result-overlay">
+      <div class="result-box">
+        <p id="resultNumber" class="result-number"></p>
+      </div>
+    </div>
+  </main>
+
+  <script src="../js/love.js" defer></script>
+</body>
+</html>
